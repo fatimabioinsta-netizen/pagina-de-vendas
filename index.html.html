@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Argumentação Estratégica — Fátima Oliveira</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-dark: #8B6914;
+    --black: #0A0A0A;
+    --dark: #111111;
+    --dark-2: #1A1A1A;
+    --dark-3: #222222;
+    --white: #F5F0E8;
+    --gray: #888888;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* NOISE TEXTURE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0.4;
+  }
+
+  /* ---- HERO ---- */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 80px 24px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; left: 50%; transform: translateX(-50%);
+    width: 900px; height: 900px;
+    background: radial-gradient(ellipse, rgba(201,168,76,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 8px 20px;
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.2s forwards;
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.3s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(44px, 8vw, 96px);
+    font-weight: 900;
+    line-height: 1.0;
+    margin-bottom: 16px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.4s forwards;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-subtitle {
+    font-size: clamp(18px, 3vw, 26px);
+    color: var(--gold-light);
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.5s forwards;
+  }
+
+  .hero-desc {
+    max-width: 560px;
+    font-size: 17px;
+    line-height: 1.8;
+    color: #aaaaaa;
+    margin-bottom: 52px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.6s forwards;
+  }
+
+  .hero-cta {
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.8s forwards;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold) 100%);
+    color: var(--black);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 20px 56px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .btn-primary:hover::before { opacity: 1; }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 20px 60px rgba(201,168,76,0.3); }
+  .btn-primary span { position: relative; z-index: 1; }
+
+  .hero-note {
+    margin-top: 16px;
+    font-size: 13px;
+    color: var(--gray);
+    opacity: 0;
+    animation: fadeUp 0.8s ease 1s forwards;
+  }
+
+  /* DIVIDER */
+  .gold-line {
+    width: 80px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 0 auto 60px;
+  }
+
+  /* ---- PAIN SECTION ---- */
+  .pain {
+    padding: 100px 24px;
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 24px;
+  }
+
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  .pain-text {
+    font-size: 18px;
+    line-height: 1.9;
+    color: #aaaaaa;
+    max-width: 680px;
+    margin: 0 auto 60px;
+  }
+
+  .pain-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2px;
+    margin-top: 48px;
+  }
+
+  .pain-card {
+    background: var(--dark-2);
+    padding: 36px 28px;
+    text-align: left;
+    border-left: 2px solid transparent;
+    transition: border-color 0.3s, background 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pain-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .pain-card:hover { background: var(--dark-3); border-left-color: var(--gold); }
+  .pain-card:hover::before { opacity: 1; }
+
+  .pain-icon {
+    font-size: 28px;
+    margin-bottom: 16px;
+  }
+
+  .pain-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--white);
+  }
+
+  .pain-card p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #888;
+  }
+
+  /* ---- ABOUT ---- */
+  .about {
+    padding: 100px 24px;
+    background: var(--dark-2);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about::before {
+    content: '';
+    position: absolute;
+    right: -300px; top: 50%; transform: translateY(-50%);
+    width: 700px; height: 700px;
+    background: radial-gradient(ellipse, rgba(201,168,76,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .about-inner {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  @media (max-width: 768px) {
+    .about-inner { grid-template-columns: 1fr; gap: 48px; }
+  }
+
+  .about-visual {
+    position: relative;
+  }
+
+  .about-box {
+    background: var(--dark-3);
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 48px 36px;
+    position: relative;
+  }
+
+  .about-box::before {
+    content: '';
+    position: absolute;
+    top: 12px; left: 12px;
+    right: -12px; bottom: -12px;
+    border: 1px solid rgba(201,168,76,0.1);
+    pointer-events: none;
+  }
+
+  .about-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .about-role {
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin-bottom: 28px;
+  }
+
+  .about-quote {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 22px;
+    line-height: 1.5;
+    color: var(--white);
+    border-left: 3px solid var(--gold);
+    padding-left: 20px;
+  }
+
+  .about-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 24px;
+  }
+
+  .about-content h2 em { font-style: italic; color: var(--gold); }
+
+  .about-content p {
+    font-size: 16px;
+    line-height: 1.9;
+    color: #999;
+    margin-bottom: 20px;
+  }
+
+  .about-handle {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--gold);
+    font-size: 15px;
+    font-weight: 500;
+    margin-top: 8px;
+  }
+
+  /* ---- WHAT YOU LEARN ---- */
+  .learn {
+    padding: 100px 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .learn-header {
+    text-align: center;
+    margin-bottom: 72px;
+  }
+
+  .learn-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2px;
+  }
+
+  .learn-item {
+    background: var(--dark-2);
+    padding: 40px 32px;
+    position: relative;
+    transition: background 0.3s;
+  }
+
+  .learn-item:hover { background: var(--dark-3); }
+
+  .learn-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 64px;
+    font-weight: 900;
+    color: rgba(201,168,76,0.12);
+    line-height: 1;
+    margin-bottom: -16px;
+  }
+
+  .learn-item h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+
+  .learn-item p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #888;
+  }
+
+  .learn-item .tag {
+    display: inline-block;
+    background: rgba(201,168,76,0.1);
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    margin-bottom: 16px;
+    margin-top: 8px;
+  }
+
+  /* ---- TECHNIQUE ---- */
+  .technique {
+    background: var(--dark-2);
+    padding: 100px 24px;
+  }
+
+  .technique-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .pillars {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    margin-top: 64px;
+    flex-wrap: wrap;
+  }
+
+  .pillar {
+    flex: 1;
+    min-width: 220px;
+    padding: 48px 32px;
+    border-right: 1px solid rgba(201,168,76,0.15);
+    position: relative;
+    transition: background 0.3s;
+  }
+
+  .pillar:last-child { border-right: none; }
+  .pillar:hover { background: rgba(201,168,76,0.04); }
+
+  .pillar-icon {
+    font-size: 36px;
+    margin-bottom: 20px;
+  }
+
+  .pillar h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  .pillar p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #888;
+  }
+
+  .techniques-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 80px;
+    text-align: left;
+  }
+
+  @media (max-width: 600px) {
+    .techniques-list { grid-template-columns: 1fr; }
+    .pillars { flex-direction: column; }
+    .pillar { border-right: none; border-bottom: 1px solid rgba(201,168,76,0.15); }
+    .pillar:last-child { border-bottom: none; }
+  }
+
+  .technique-card {
+    background: var(--dark-3);
+    padding: 28px 24px;
+    border-top: 2px solid var(--gold);
+  }
+
+  .technique-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .technique-card p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #777;
+  }
+
+  /* ---- TESTIMONIAL (placeholder) ---- */
+  .social-proof {
+    padding: 100px 24px;
+    max-width: 1000px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .proof-number {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(60px, 12vw, 120px);
+    font-weight: 900;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--gold);
+    line-height: 1;
+    opacity: 0.4;
+    margin-bottom: -20px;
+  }
+
+  .proof-label {
+    font-size: 18px;
+    color: var(--white);
+    font-style: italic;
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 64px;
+  }
+
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 48px;
+  }
+
+  @media (max-width: 600px) {
+    .stat-grid { grid-template-columns: 1fr; }
+  }
+
+  .stat {
+    background: var(--dark-2);
+    padding: 40px 24px;
+  }
+
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 900;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .stat p {
+    font-size: 14px;
+    color: #777;
+    line-height: 1.6;
+  }
+
+  /* ---- CTA SECTION ---- */
+  .cta-section {
+    padding: 120px 24px;
+    background: var(--dark-2);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 800px; height: 400px;
+    background: radial-gradient(ellipse, rgba(201,168,76,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .cta-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 6vw, 68px);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 24px;
+    position: relative;
+  }
+
+  .cta-section h2 em { font-style: italic; color: var(--gold); }
+
+  .cta-section p {
+    font-size: 18px;
+    color: #888;
+    max-width: 560px;
+    margin: 0 auto 52px;
+    line-height: 1.8;
+    position: relative;
+  }
+
+  .cta-box {
+    background: var(--dark-3);
+    border: 1px solid rgba(201,168,76,0.2);
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 48px 40px;
+    position: relative;
+  }
+
+  .cta-box::after {
+    content: '';
+    position: absolute;
+    bottom: -8px; right: -8px;
+    left: 8px; top: 8px;
+    border: 1px solid rgba(201,168,76,0.08);
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  .price-label {
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin-bottom: 8px;
+  }
+
+  .price {
+    font-family: 'Playfair Display', serif;
+    font-size: 64px;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .price-note {
+    font-size: 14px;
+    color: var(--gray);
+    margin-bottom: 32px;
+  }
+
+  .cta-box .btn-primary {
+    width: 100%;
+    text-align: center;
+    display: block;
+  }
+
+  .guarantee {
+    margin-top: 20px;
+    font-size: 13px;
+    color: var(--gray);
+  }
+
+  .guarantee strong { color: var(--gold-light); }
+
+  /* WHAT'S INSIDE */
+  .inside {
+    padding: 32px 0;
+    border-top: 1px solid rgba(201,168,76,0.1);
+    margin-top: 32px;
+    text-align: left;
+  }
+
+  .inside-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+    font-size: 14px;
+    color: #aaa;
+  }
+
+  .inside-item::before {
+    content: '✦';
+    color: var(--gold);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ---- FAQ ---- */
+  .faq {
+    padding: 100px 24px;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  .faq-item {
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+    padding: 28px 0;
+    cursor: pointer;
+  }
+
+  .faq-question {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--white);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .faq-question::after {
+    content: '+';
+    color: var(--gold);
+    font-size: 24px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    flex-shrink: 0;
+    transition: transform 0.3s;
+  }
+
+  .faq-item.open .faq-question::after { transform: rotate(45deg); }
+
+  .faq-answer {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #888;
+    margin-top: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, margin-top 0.3s;
+  }
+
+  .faq-item.open .faq-answer {
+    max-height: 300px;
+    margin-top: 16px;
+  }
+
+  /* ---- FOOTER ---- */
+  footer {
+    background: var(--black);
+    border-top: 1px solid rgba(201,168,76,0.1);
+    padding: 48px 24px;
+    text-align: center;
+  }
+
+  footer p {
+    font-size: 13px;
+    color: var(--gray);
+    line-height: 1.8;
+  }
+
+  footer strong { color: var(--gold); }
+
+  /* ---- STICKY CTA ---- */
+  .sticky-bar {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: rgba(10,10,10,0.95);
+    backdrop-filter: blur(20px);
+    border-top: 1px solid rgba(201,168,76,0.2);
+    padding: 16px 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+    z-index: 99;
+    transform: translateY(100%);
+    transition: transform 0.4s ease;
+    flex-wrap: wrap;
+  }
+
+  .sticky-bar.visible { transform: translateY(0); }
+
+  .sticky-text {
+    font-size: 15px;
+    color: var(--white);
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+  }
+
+  .btn-sticky {
+    background: var(--gold);
+    color: var(--black);
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 12px 32px;
+    text-decoration: none;
+    transition: background 0.2s;
+    white-space: nowrap;
+  }
+
+  .btn-sticky:hover { background: var(--gold-light); }
+
+  /* ---- ANIMATIONS ---- */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* MARQUEE */
+  .marquee-wrap {
+    overflow: hidden;
+    border-top: 1px solid rgba(201,168,76,0.15);
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+    padding: 18px 0;
+    background: var(--dark-2);
+  }
+
+  .marquee-track {
+    display: flex;
+    gap: 48px;
+    white-space: nowrap;
+    animation: marquee 20s linear infinite;
+  }
+
+  .marquee-item {
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0.6;
+    flex-shrink: 0;
+  }
+
+  .marquee-dot {
+    color: var(--gold);
+    opacity: 0.3;
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">E-book Profissional</div>
+  <p class="hero-eyebrow">Por Fátima Oliveira · @palavraperfeita</p>
+  <h1 class="hero-title">
+    Argumentação<br><em>Estratégica</em>
+  </h1>
+  <p class="hero-subtitle">Como transformar reuniões, negociações<br>e conversas difíceis em resultados concretos</p>
+  <p class="hero-desc">
+    Você fala muito e convence pouco? Aprenda o método que transforma sua comunicação em uma ferramenta de poder — humano, ético e que abre portas.
+  </p>
+  <div class="hero-cta">
+    <a href="https://pay.kiwify.com.br/JMdsPmp" class="btn-primary"><span>Quero aprender agora</span></a>
+  </div>
+  <p class="hero-note">Acesso imediato · Método prático com exercícios</p>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Argumentação Estratégica</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Comunicação com Poder</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Resultados Concretos</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Negociação Eficiente</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Liderança Comunicativa</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Palavraperfeita</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Argumentação Estratégica</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Comunicação com Poder</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Resultados Concretos</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Negociação Eficiente</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Liderança Comunicativa</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Palavraperfeita</span><span class="marquee-dot">✦</span>
+  </div>
+</div>
+
+<!-- PAIN -->
+<section class="pain">
+  <p class="section-label reveal">O problema real</p>
+  <h2 class="section-title reveal">Você reconhece<br>alguma dessas <em>situações?</em></h2>
+  <p class="pain-text reveal">
+    Reuniões longas, decisões travadas e conflitos internos geralmente têm a mesma origem: as pessoas não sabem argumentar — elas apenas opinam e falam de problemas.
+  </p>
+  <div class="pain-cards">
+    <div class="pain-card reveal">
+      <div class="pain-icon">⏳</div>
+      <h3>Reuniões que nunca acabam</h3>
+      <p>Poderiam durar 20 minutos, mas se arrastam por horas sem chegar a uma decisão.</p>
+    </div>
+    <div class="pain-card reveal">
+      <div class="pain-icon">💡</div>
+      <h3>Boas ideias que se perdem</h3>
+      <p>Você tem a solução, mas não consegue articulá-la de forma convincente no momento certo.</p>
+    </div>
+    <div class="pain-card reveal">
+      <div class="pain-icon">🎯</div>
+      <h3>Falar muito, convencer pouco</h3>
+      <p>As palavras saem, mas as pessoas não agem. Seu argumento não tem estrutura para persuadir.</p>
+    </div>
+    <div class="pain-card reveal">
+      <div class="pain-icon">🔥</div>
+      <h3>Opiniões viram conflitos</h3>
+      <p>Discussões que deveriam ser produtivas escalam para desgaste pessoal e improdutividade.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about">
+  <div class="about-inner">
+    <div class="about-visual reveal">
+      <div class="about-box">
+        <div class="about-name">Fátima<br>Oliveira</div>
+        <div class="about-role">Especialista em Comunicação Argumentativa</div>
+        <p class="about-quote">"Argumentar não é brigar. É organizar o pensamento para influenciar com respeito e estratégia."</p>
+      </div>
+    </div>
+    <div class="about-content reveal">
+      <p class="section-label">Quem criou este método</p>
+      <h2>Uma especialista que <em>domina</em> a arte de convencer</h2>
+      <p>Fátima Oliveira é especialista em Comunicação Argumentativa, Retórica e Escrita Estratégica. Ela criou um método próprio — simples e de resultado imediato — para ensinar profissionais a transformar suas palavras em impacto real.</p>
+      <p>Seu trabalho ajuda lideranças, vendedores, negociadores e profissionais técnicos a dominar a habilidade mais valiosa do mercado: a argumentação estratégica.</p>
+      <div class="about-handle">
+        <span>📸</span>
+        <span>@palavraperfeita</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT YOU LEARN -->
+<section class="learn">
+  <div class="learn-header">
+    <p class="section-label reveal">Conteúdo do e-book</p>
+    <h2 class="section-title reveal">O que você vai <em>dominar</em></h2>
+  </div>
+  <div class="learn-grid">
+    <div class="learn-item reveal">
+      <div class="learn-num">01</div>
+      <div class="tag">Fundamentos</div>
+      <h3>O Poder da Argumentação</h3>
+      <p>Entenda a diferença entre falar e argumentar — e por que essa distinção muda completamente seus resultados profissionais.</p>
+    </div>
+    <div class="learn-item reveal">
+      <div class="learn-num">02</div>
+      <div class="tag">Clareza</div>
+      <h3>Assunto vs. Tema</h3>
+      <p>Aprenda a fazer o recorte inteligente que direciona qualquer reunião para o que realmente importa.</p>
+    </div>
+    <div class="learn-item reveal">
+      <div class="learn-num">03</div>
+      <div class="tag">Estrutura</div>
+      <h3>Tese vs. Argumento</h3>
+      <p>Pare de dar opiniões e comece a construir argumentos com dados, exemplos e lógica que sustentam sua posição.</p>
+    </div>
+    <div class="learn-item reveal">
+      <div class="learn-num">04</div>
+      <div class="tag">Persuasão</div>
+      <h3>Estratégias Argumentativas</h3>
+      <p>Os 3 pilares de todo discurso persuasivo: provas, credibilidade e impacto emocional — aplicados ao ambiente corporativo.</p>
+    </div>
+    <div class="learn-item reveal">
+      <div class="learn-num">05</div>
+      <div class="tag">Negociação</div>
+      <h3>Contra-argumentos e Objeções</h3>
+      <p>3 técnicas para transformar qualquer objeção em oportunidade: espelhamento, reforço por dados e reversão estratégica.</p>
+    </div>
+    <div class="learn-item reveal">
+      <div class="learn-num">06</div>
+      <div class="tag">Prática</div>
+      <h3>Aplicação no Dia a Dia</h3>
+      <p>Scripts prontos para reuniões, negociações e conversas difíceis — com exercícios práticos e gabarito incluído.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TECHNIQUES -->
+<section class="technique">
+  <div class="technique-inner">
+    <p class="section-label reveal">Método Fátima Oliveira</p>
+    <h2 class="section-title reveal">3 pilares de um discurso <em>irresistível</em></h2>
+    <div class="pillars">
+      <div class="pillar reveal">
+        <div class="pillar-icon">🧠</div>
+        <h3>Lógica</h3>
+        <p>Argumentos com exemplos, causa e consequência, e explicações que fazem sentido.</p>
+      </div>
+      <div class="pillar reveal">
+        <div class="pillar-icon">📊</div>
+        <h3>Credibilidade</h3>
+        <p>Dados estatísticos, citação de autoridades e referências históricas que validam sua posição.</p>
+      </div>
+      <div class="pillar reveal">
+        <div class="pillar-icon">🎯</div>
+        <h3>Clareza</h3>
+        <p>Comunicação eficiente não é falar difícil. É fazer o outro entender fácil.</p>
+      </div>
+    </div>
+    <div class="techniques-list">
+      <div class="technique-card reveal">
+        <h4>Espelhamento</h4>
+        <p>Repita a objeção do outro para mostrar compreensão. A pessoa baixa a guarda e fica mais aberta ao diálogo.</p>
+      </div>
+      <div class="technique-card reveal">
+        <h4>Reforço por Dados</h4>
+        <p>Neutralize impressões subjetivas com fatos e números. Saia do "eu acho" e entre no "está comprovado".</p>
+      </div>
+      <div class="technique-card reveal">
+        <h4>Reversão Estratégica</h4>
+        <p>Transforme a objeção em vantagem. O problema do outro vira o seu melhor argumento de venda.</p>
+      </div>
+      <div class="technique-card reveal">
+        <h4>Recorte de Tema</h4>
+        <p>Defina tema e objetivo no início de toda reunião. Direciona atenção, evita dispersão, economiza horas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL PROOF -->
+<section class="social-proof">
+  <div class="gold-line"></div>
+  <div class="proof-number reveal">5+</div>
+  <p class="proof-label reveal">exercícios práticos com gabarito incluídos</p>
+  <div class="stat-grid">
+    <div class="stat reveal">
+      <div class="stat-number">3</div>
+      <p>Técnicas para responder objeções em qualquer negociação</p>
+    </div>
+    <div class="stat reveal">
+      <div class="stat-number">100%</div>
+      <p>Aplicável ao dia seguinte, em qualquer reunião ou apresentação</p>
+    </div>
+    <div class="stat reveal">
+      <div class="stat-number">1</div>
+      <p>Método exclusivo criado por Fátima Oliveira</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="comprar">
+  <h2 class="reveal">Quando você domina<br>a argumentação,<br>você domina <em>resultados.</em></h2>
+  <p class="reveal">Este e-book entrega o método completo para transformar sua comunicação em uma ferramenta de poder — inteligente, ética e eficaz.</p>
+  <div class="cta-box reveal">
+    <p class="price-label">Investimento único</p>
+    <div class="price">R$26<span style="font-size:36px">,48</span></div>
+    <p class="price-note">Acesso imediato ao e-book completo</p>
+    <a href="https://pay.kiwify.com.br/JMdsPmp" class="btn-primary"><span>Quero o método agora</span></a>
+    <p class="guarantee">🔒 <strong>Compra 100% segura.</strong> Acesso imediato após confirmação.</p>
+    <div class="inside">
+      <div class="inside-item">E-book completo com 8 capítulos</div>
+      <div class="inside-item">5 exercícios práticos com gabarito</div>
+      <div class="inside-item">Scripts prontos para reuniões e negociações</div>
+      <div class="inside-item">3 técnicas para responder objeções</div>
+      <div class="inside-item">Método exclusivo de Fátima Oliveira</div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="gold-line"></div>
+  <p class="section-label" style="text-align:center">Dúvidas frequentes</p>
+  <h2 class="section-title" style="text-align:center; margin-bottom: 48px;">Perguntas & <em>Respostas</em></h2>
+
+  <div class="faq-item">
+    <div class="faq-question">Para quem é este e-book?</div>
+    <div class="faq-answer">Para lideranças, vendedores, negociadores, profissionais técnicos — e qualquer pessoa que sente que fala muito e convence pouco. Se você participa de reuniões, apresenta ideias ou precisa influenciar decisões, este conteúdo foi feito para você.</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question">É muito teórico ou tem aplicação prática?</div>
+    <div class="faq-answer">O método é direto ao ponto e focado em aplicação real. Cada capítulo tem exemplos concretos, exercícios práticos e gabarito. Você pode aplicar o que aprender já no dia seguinte.</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question">Quanto tempo leva para ver resultados?</div>
+    <div class="faq-answer">Os resultados aparecem na primeira vez que você aplicar o método — seja numa reunião, numa negociação ou num e-mail importante. A transformação começa no momento em que você muda a estrutura do seu discurso.</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question">Como recebo o material após a compra?</div>
+    <div class="faq-answer">O acesso é imediato. Assim que o pagamento for confirmado, você recebe o link para download do e-book diretamente por e-mail.</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question">Posso tirar dúvidas com a Fátima?</div>
+    <div class="faq-answer">Sim. A Fátima oferece também mentorias individuais em Discurso Argumentativo. Você pode entrar em contato pelo WhatsApp (34) 99149-2401 ou pelo Instagram @palavraperfeita para saber mais.</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>✦ <strong>Argumentação Estratégica</strong> — Por Fátima Oliveira</p>
+  <p style="margin-top:8px">@palavraperfeita · (34) 99149-2401</p>
+  <p style="margin-top:16px; font-size:12px; opacity:0.5">© 2024 Fátima Oliveira — Todos os direitos reservados.</p>
+</footer>
+
+<!-- STICKY BAR -->
+<div class="sticky-bar" id="stickyBar">
+  <span class="sticky-text">Domine a argumentação e domine resultados</span>
+  <a href="https://pay.kiwify.com.br/JMdsPmp" class="btn-sticky">Quero o e-book</a>
+</div>
+
+<script>
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(r => observer.observe(r));
+
+  // Sticky bar
+  const stickyBar = document.getElementById('stickyBar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 600) stickyBar.classList.add('visible');
+    else stickyBar.classList.remove('visible');
+  });
+
+  // FAQ toggle
+  document.querySelectorAll('.faq-item').forEach(item => {
+    item.addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+
+  // Smooth scroll
+  document.querySelectorAll('a[href="#comprar"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      document.getElementById('comprar').scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+</body>
+</html>
